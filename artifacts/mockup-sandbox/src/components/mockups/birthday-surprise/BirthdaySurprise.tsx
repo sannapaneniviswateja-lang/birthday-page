@@ -6,10 +6,12 @@ import {
   Cake,
   Camera,
   ChevronDown,
+  Gift,
   Heart,
   ImageOff,
   Music2,
   Pause,
+  PartyPopper,
   Play,
   Sparkles,
   Star,
@@ -19,7 +21,7 @@ import {
 type PhotoSlot = { filename: string; caption: string; note: string };
 
 export const birthdayData = {
-  sisterName: "Mara",
+  sisterName: "Lasya",
   sender: "Your favorite sibling",
   openingLine: "A little pink envelope, filled with the truest things.",
   message:
@@ -33,7 +35,7 @@ export const birthdayData = {
   familyNote:
     "Mom and Dad are so proud of the woman you are. We are, too — not just on your birthday, but in all the small, unphotographed moments.",
   finalMessage:
-    "The best part of growing up beside you is knowing there is still so much joy ahead. I love you, Mara. Always.",
+    "The best part of growing up beside you is knowing there is still so much joy ahead. I love you, Lasya. Always.",
   photos: [
     { filename: "memory-01.jpg", caption: "The beginning of every good story", note: "Add a favorite early memory" },
     { filename: "memory-02.jpg", caption: "Your laugh, caught in the wild", note: "Add a candid laugh" },
@@ -104,7 +106,7 @@ export default function BirthdaySurprise() {
   }, [lightbox]);
 
   return (
-    <main className="min-h-[100dvh] overflow-x-hidden bg-[#fff9fa] text-[#542c3c] selection:bg-[#f3b5c7]">
+    <main className="relative min-h-[100dvh] overflow-x-hidden bg-[#fff9fa] text-[#542c3c] selection:bg-[#f3b5c7]">
       <style>{`
         @keyframes floatUp { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-16px) rotate(5deg); } }
         @keyframes drift { 0% { transform:translateY(100vh) rotate(0); opacity:0; } 15%,85% { opacity:.7; } 100% { transform:translateY(-10vh) rotate(240deg); opacity:0; } }
@@ -113,6 +115,7 @@ export default function BirthdaySurprise() {
         @keyframes pop { 0% { transform:scale(.7); opacity:0; } 60% { transform:scale(1.1); opacity:1; } 100% { transform:scale(1); opacity:1; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
       `}</style>
+      <CelebrationBackdrop />
       {!opened ? (
         <section className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-6 py-20">
           <CelebrationDust />
@@ -184,6 +187,46 @@ export default function BirthdaySurprise() {
 
 function CelebrationDust() {
   return <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">{Array.from({ length: 14 }).map((_, i) => <span key={i} className="absolute h-2 w-2 rounded-full opacity-50" style={{ left: `${(i * 17) % 100}%`, top: `${(i * 29) % 100}%`, backgroundColor: colors[i % colors.length], animation: `floatUp ${4 + (i % 4)}s ease-in-out ${i / 5}s infinite` }} />)}</div>;
+}
+
+function CelebrationBackdrop() {
+  const decorations = [
+    { Icon: Cake, left: "6%", top: "9%", size: 38, delay: "0s" },
+    { Icon: PartyPopper, left: "88%", top: "13%", size: 34, delay: "1.2s" },
+    { Icon: Gift, left: "12%", top: "39%", size: 30, delay: "2.2s" },
+    { Icon: Cake, left: "91%", top: "47%", size: 30, delay: ".8s" },
+    { Icon: Sparkles, left: "5%", top: "73%", size: 32, delay: "1.8s" },
+    { Icon: PartyPopper, left: "84%", top: "81%", size: 36, delay: "2.8s" },
+    { Icon: Gift, left: "47%", top: "94%", size: 28, delay: "1.4s" },
+  ];
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div className="absolute -left-28 top-[4%] h-80 w-80 rounded-full bg-[#f8dce5]/55 blur-3xl" />
+      <div className="absolute -right-24 top-[24%] h-96 w-96 rounded-full bg-[#f7e6eb]/75 blur-3xl" />
+      <div className="absolute left-[28%] top-[58%] h-72 w-72 rounded-full bg-[#fbe8ee]/60 blur-3xl" />
+      {decorations.map(({ Icon, left, top, size, delay }, index) => (
+        <span
+          key={`${left}-${top}`}
+          className="absolute text-[#c96284]/25"
+          style={{ left, top, animation: `floatUp ${6 + (index % 3)}s ease-in-out ${delay} infinite` }}
+        >
+          <Icon size={size} strokeWidth={1.15} />
+        </span>
+      ))}
+      {Array.from({ length: 18 }).map((_, index) => (
+        <span
+          key={`confetti-${index}`}
+          className="absolute h-1.5 w-1.5 rounded-full bg-[#e7a0b6]/35"
+          style={{
+            left: `${(index * 23) % 100}%`,
+            top: `${(index * 37) % 100}%`,
+            animation: `floatUp ${5 + (index % 4)}s ease-in-out ${index / 4}s infinite`,
+          }}
+        />
+      ))}
+    </div>
+  );
 }
 
 function OpeningParticles() {
