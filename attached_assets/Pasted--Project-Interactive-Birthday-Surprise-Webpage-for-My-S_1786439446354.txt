@@ -1,0 +1,698 @@
+# Project: Interactive Birthday Surprise Webpage for My Sister
+
+## Role
+
+Act as a professional frontend web developer and UI/UX designer.
+
+Build a beautiful, emotional, elegant, and interactive **birthday surprise webpage for my sister**. The website should feel personal, cute, premium, and celebratory rather than looking like a generic birthday template.
+
+The entire experience should use a **white + pink color theme** with soft, romantic, joyful visuals.
+
+---
+
+# 1. Main Goal
+
+Create a single-page birthday surprise website for my sister.
+
+The experience should happen in stages:
+
+1. When someone opens the URL, they should initially see a beautiful **"Surprise" landing screen**.
+2. The user clicks a prominent **Surprise button**.
+3. A smooth and impressive animation should reveal the actual birthday page.
+4. The birthday page should display:
+
+   * A beautiful birthday greeting
+   * A heartfelt message about my sister
+   * A section appreciating her personality
+   * A section for my parents
+   * Her photos
+   * Birthday/cake/balloon decorations
+   * Beautiful animations
+   * A final emotional birthday message
+
+The website should feel like a **digital birthday gift**.
+
+---
+
+# 2. Visual Theme
+
+## Primary Colors
+
+Use only a soft and elegant palette based around:
+
+* White
+* Soft pink
+* Light blush pink
+* Slightly darker pink for buttons and highlights
+* Very subtle gray/pink shadows
+
+Avoid:
+
+* Dark themes
+* Blue
+* Green
+* Purple
+* Excessively bright colors
+
+The overall page should feel:
+
+**Cute + Elegant + Emotional + Festive + Premium**
+
+---
+
+# 3. Typography
+
+Use an elegant cursive/script-style font for important headings.
+
+The typography should have a style similar to:
+
+"𝓣𝔂𝓹𝓮 𝓼𝓸𝓶𝓮𝓽𝓱𝓲𝓷𝓰 𝓽𝓸 𝓼𝓽𝓪𝓻𝓽"
+
+Use a beautiful script/cursive Google Font or another web-safe equivalent that gives a similar appearance.
+
+For body text, use a clean modern font so that the content remains easy to read.
+
+Suggested combination:
+
+* Headings: elegant handwritten/script font
+* Body: clean modern sans-serif font
+
+Do not use the decorative font for large paragraphs because readability is important.
+
+---
+
+# 4. Initial Surprise Screen
+
+When the URL is opened, DO NOT immediately show the birthday message.
+
+Instead, show a beautiful centered surprise screen.
+
+### Screen design
+
+White/pink gradient background.
+
+Add subtle floating decorations such as:
+
+* Small hearts
+* Sparkles
+* Tiny balloons
+* Confetti particles
+* Soft glowing circles
+
+In the center display something like:
+
+"𝓘 𝓱𝓪𝓿𝓮 𝓪 𝓵𝓲𝓽𝓽𝓵𝓮 𝓼𝓾𝓻𝓹𝓻𝓲𝓼𝓮 𝓯𝓸𝓻 𝔂𝓸𝓾..."
+
+Then below it:
+
+### "🎁 Open Your Surprise 🎁"
+
+Create a large attractive pink button.
+
+Button text:
+
+**"✨ Surprise ✨"**
+
+The button should have:
+
+* Soft pink gradient
+* Rounded corners
+* Glow effect
+* Hover animation
+* Slight scale-up on hover
+* Click animation
+
+The page should feel mysterious and exciting before clicking.
+
+---
+
+# 5. Surprise Button Interaction
+
+When the user clicks the Surprise button:
+
+Create a beautiful transition instead of simply changing the page.
+
+Possible animation sequence:
+
+1. Button slightly enlarges.
+2. Screen begins glowing.
+3. Pink and white particles/confetti appear.
+4. Balloons float upward.
+5. Hearts and sparkles appear.
+6. The initial screen fades/zooms away.
+7. Birthday content smoothly appears.
+
+The transition should feel like **opening a birthday gift**.
+
+Do not make the animation too slow.
+
+Target transition duration:
+
+Approximately 1.5–3 seconds.
+
+---
+
+# 6. Birthday Hero Section
+
+After opening the surprise, show the main birthday section.
+
+Large heading:
+
+**"🎂 Happy Birthday, My Dear Sister! 🎂"**
+
+Use the beautiful script-style font.
+
+Below it:
+
+**"Today is all about celebrating the wonderful person you are."**
+
+Add subtle animated sparkles around the heading.
+
+Include a beautiful cake illustration or animated cake.
+
+The cake can have:
+
+* Candles
+* Small flames
+* Pink frosting
+* White frosting
+* Small decorative hearts
+
+The candles/flames can gently animate.
+
+---
+
+# 7. Birthday Message
+
+Create a beautiful card containing a heartfelt message.
+
+The message should communicate that she is:
+
+* Very good-hearted
+* Intelligent
+* Smart
+* Beautiful
+* Confident
+* Special
+* A little self-obsessed in a funny/cute way
+* Someone who makes the family proud
+
+Make the "self-obsessed" part playful rather than insulting.
+
+Example tone:
+
+"You are intelligent, smart, beautiful, confident, and yes... just a little self-obsessed sometimes — but honestly, you have every reason to love yourself! ❤️"
+
+Do not make the wording overly formal.
+
+It should sound like something a brother/sibling would genuinely write.
+
+---
+
+# 8. Sister Appreciation Section
+
+Create a section titled:
+
+**"Why You Are So Special 💕"**
+
+Display several beautiful cards or floating elements.
+
+Examples:
+
+### 💖 Beautiful Heart
+
+"You have a heart that makes the people around you feel special."
+
+### 🧠 Brilliant Mind
+
+"Your intelligence and smart way of thinking are something to be proud of."
+
+### ✨ Your Confidence
+
+"You know your worth, and that confidence makes you uniquely you."
+
+### 😂 Your Self-Love
+
+"And of course... nobody loves you more than you love yourself! 😄💕"
+
+Make these cards animate slightly when the user hovers over them.
+
+---
+
+# 9. Parents Section
+
+Create a dedicated emotional section about my parents.
+
+Title:
+
+**"And Behind Every Beautiful Daughter... ❤️"**
+
+Mention that my parents are proud of her and that she brings happiness to the family.
+
+The message should communicate:
+
+* How proud the parents are of her
+* How much happiness she brings to the family
+* How she is an important part of the family
+* How her achievements and personality make everyone happy
+
+Keep this section warm and emotional without becoming overly dramatic.
+
+Use a beautiful pink/white card.
+
+If photos of my parents are provided, allow them to be displayed here.
+
+---
+
+# 10. Photo Gallery
+
+Create a beautiful photo gallery section.
+
+Title:
+
+**"Beautiful Memories 📸"**
+
+Allow multiple photos of my sister and family.
+
+The gallery should support approximately:
+
+* 4–10 photos
+
+Use a modern layout such as:
+
+* Masonry gallery
+* Polaroid-style cards
+* Rounded photo cards
+* Slightly rotated photos for a scrapbook feel
+
+Photos should have:
+
+* Rounded corners
+* Soft pink shadows
+* Hover zoom
+* Smooth transitions
+
+When a photo is clicked, open it in a beautiful lightbox/modal.
+
+The modal should have:
+
+* Enlarged image
+* Close button
+* Smooth opening animation
+* Darkened/soft pink transparent background
+
+---
+
+# 11. Background Decorations
+
+Throughout the birthday page, use subtle animated decorations.
+
+Include:
+
+🎈 Balloons
+🎂 Cakes
+🎉 Confetti
+💕 Hearts
+✨ Sparkles
+🌸 Small flowers
+🎁 Gift boxes
+
+The decorations should move slowly and naturally.
+
+Examples:
+
+* Balloons floating upward
+* Hearts slowly drifting
+* Sparkles appearing and disappearing
+* Confetti falling occasionally
+
+IMPORTANT:
+
+Do not overcrowd the page.
+
+Animations should remain elegant and smooth.
+
+---
+
+# 12. Background Design
+
+Use a white/pink background.
+
+Possible design:
+
+* White main background
+* Very subtle pink gradient sections
+* Soft radial pink glow behind important elements
+* Floating translucent pink circles
+* Small heart/sparkle decorations
+
+Avoid strong gradients or overly saturated pink.
+
+---
+
+# 13. Scroll Animations
+
+As the user scrolls down:
+
+Elements should appear smoothly.
+
+Examples:
+
+* Fade in
+* Slide up
+* Slight scale animation
+* Staggered card animations
+
+Do not make animations excessive.
+
+The page should feel smooth and premium.
+
+---
+
+# 14. Final Birthday Section
+
+At the bottom, create an emotional final section.
+
+Large heading:
+
+**"Once Again... Happy Birthday! 🎂💕"**
+
+Then a heartfelt message such as:
+
+"May your life always be filled with happiness, success, laughter, love, and countless beautiful memories. Keep being the smart, confident, amazing, slightly self-obsessed girl you are. Never stop believing in yourself, because you are truly special. ❤️"
+
+Finish with:
+
+**"With lots of love, from your family ❤️"**
+
+Add animated hearts and sparkles around this section.
+
+---
+
+# 15. Final Surprise Animation
+
+At the very end of the page, include another small interactive surprise.
+
+Example:
+
+A button:
+
+**"One More Surprise 🎁"**
+
+When clicked:
+
+* Confetti explosion
+* Balloons appear
+* Hearts float upward
+* A final message appears
+
+Example:
+
+**"You deserve all the happiness in the world! 💕🎂✨"**
+
+---
+
+# 16. Responsive Design
+
+The website MUST work beautifully on:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile phones
+
+Mobile experience is especially important because the birthday URL may be opened from a phone.
+
+Ensure:
+
+* No horizontal scrolling
+* Images resize correctly
+* Text remains readable
+* Buttons are easy to tap
+* Animations work smoothly
+* Gallery adapts to smaller screens
+
+---
+
+# 17. Performance
+
+Keep the website lightweight and smooth.
+
+Avoid unnecessary heavy libraries.
+
+Animations should not cause noticeable lag.
+
+Use CSS animations where possible.
+
+Optimize images and lazy-load gallery images when appropriate.
+
+---
+
+# 18. Technical Requirements
+
+Use a modern frontend stack.
+
+Preferred:
+
+* React
+* Vite
+* Modern CSS / Tailwind CSS if useful
+* Framer Motion or CSS animations for animations
+* Lucide icons or another lightweight icon library
+
+Structure the project cleanly.
+
+Suggested components:
+
+```text
+src/
+ ├── components/
+ │    ├── SurpriseScreen
+ │    ├── BirthdayHero
+ │    ├── BirthdayMessage
+ │    ├── SisterQualities
+ │    ├── ParentsSection
+ │    ├── PhotoGallery
+ │    ├── FinalMessage
+ │    └── SurpriseButton
+ │
+ ├── assets/
+ │    └── photos/
+ │
+ ├── App.jsx
+ ├── main.jsx
+ └── styles.css
+```
+
+---
+
+# 19. Photo Placeholders
+
+Do not hard-code personal photos that don't exist.
+
+Create an easy-to-edit photo configuration so I can replace the images later.
+
+For example:
+
+```javascript
+const photos = [
+  "/photos/sister-1.jpg",
+  "/photos/sister-2.jpg",
+  "/photos/sister-3.jpg",
+  "/photos/family-1.jpg",
+  "/photos/family-2.jpg"
+];
+```
+
+Clearly explain where I should put my photos.
+
+---
+
+# 20. Personalization
+
+Make it easy for me to change:
+
+* Sister's name
+* Birthday message
+* Personal messages
+* Parents' message
+* Photo filenames
+* Final message
+
+Put these values in a simple configuration/data section rather than scattering them throughout the code.
+
+For example:
+
+```javascript
+const birthdayData = {
+  sisterName: "Sister's Name",
+
+  heroMessage: "Happy Birthday!",
+
+  personalMessage: "...",
+
+  finalMessage: "..."
+};
+```
+
+---
+
+# 21. Music
+
+Optionally include a subtle background birthday music feature.
+
+IMPORTANT:
+
+Do NOT automatically start audio because browsers may block autoplay.
+
+Instead, provide a small music button such as:
+
+**🎵 Play Music**
+
+The user can click it to start/pause the music.
+
+The button should remain unobtrusive.
+
+---
+
+# 22. UI/UX Requirements
+
+The website should NOT look like a generic Bootstrap/template website.
+
+It should feel:
+
+* Handmade
+* Personal
+* Romantic
+* Cute
+* Elegant
+* Modern
+* Emotional
+* Festive
+
+Use generous spacing, rounded cards, soft shadows, subtle animations, and beautiful typography.
+
+Do not use too many UI elements.
+
+The birthday message and photos should remain the main focus.
+
+---
+
+# 23. Important Design Rule
+
+The color theme must remain:
+
+**WHITE + PINK ONLY**
+
+Do not introduce unrelated colors.
+
+Use shades of pink, white, and very subtle neutral text colors only.
+
+---
+
+# 24. Overall User Journey
+
+The final experience should feel like this:
+
+### Step 1
+
+User opens URL.
+
+↓
+
+### Step 2
+
+Beautiful surprise screen appears.
+
+"𝓘 𝓱𝓪𝓿𝓮 𝓪 𝓵𝓲𝓽𝓽𝓵𝓮 𝓼𝓾𝓻𝓹𝓻𝓲𝓼𝓮 𝓯𝓸𝓻 𝔂𝓸𝓾..."
+
+↓
+
+### Step 3
+
+User clicks:
+
+**✨ Surprise ✨**
+
+↓
+
+### Step 4
+
+Beautiful gift-opening animation.
+
+↓
+
+### Step 5
+
+Birthday hero section appears.
+
+**🎂 Happy Birthday, [Sister's Name]! 🎂**
+
+↓
+
+### Step 6
+
+Heartfelt message.
+
+↓
+
+### Step 7
+
+Sister qualities.
+
+↓
+
+### Step 8
+
+Parents/family appreciation.
+
+↓
+
+### Step 9
+
+Beautiful photo gallery.
+
+↓
+
+### Step 10
+
+Final birthday message.
+
+↓
+
+### Step 11
+
+**🎁 One More Surprise**
+
+↓
+
+### Step 12
+
+Final confetti/heart animation and message.
+
+---
+
+# 25. Final Quality Standard
+
+Before considering the project complete, verify:
+
+* [ ] Surprise screen works
+* [ ] Surprise button works
+* [ ] Transition animation works
+* [ ] Birthday content appears correctly
+* [ ] All animations are smooth
+* [ ] Photos can easily be replaced
+* [ ] Photo lightbox works
+* [ ] Page is responsive
+* [ ] Mobile layout works
+* [ ] Pink + white theme is consistent
+* [ ] Script font looks elegant
+* [ ] No broken images
+* [ ] No console errors
+* [ ] No horizontal scrolling
+* [ ] Final surprise works
+* [ ] Music button works if implemented
+* [ ] Page loads quickly
+
+Most importantly, **make it feel like a personal birthday gift, not just a website.**
+The first few seconds should create curiosity, and after clicking the surprise button, the experience should feel joyful and memorable.
