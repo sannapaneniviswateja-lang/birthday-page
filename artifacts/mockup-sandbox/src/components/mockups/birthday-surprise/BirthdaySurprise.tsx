@@ -109,6 +109,7 @@ export default function BirthdaySurprise() {
     <main className="relative min-h-[100dvh] overflow-x-hidden bg-[#fff9fa] text-[#542c3c] selection:bg-[#f3b5c7]">
       <style>{`
         @keyframes floatUp { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-16px) rotate(5deg); } }
+        @keyframes riseCelebration { 0% { opacity:0; transform:translate3d(0,20px,0) rotate(-10deg) scale(.72); } 12% { opacity:.72; } 78% { opacity:.48; } 100% { opacity:0; transform:translate3d(20px,-112vh,0) rotate(18deg) scale(1); } }
         @keyframes drift { 0% { transform:translateY(100vh) rotate(0); opacity:0; } 15%,85% { opacity:.7; } 100% { transform:translateY(-10vh) rotate(240deg); opacity:0; } }
         @keyframes sealOpen { 0% { transform:rotateX(0); } 100% { transform:rotateX(180deg); } }
         @keyframes reveal { 0% { opacity:0; transform:translateY(18px) scale(.97); } 100% { opacity:1; transform:none; } }
@@ -225,7 +226,47 @@ function CelebrationBackdrop() {
           }}
         />
       ))}
+      <FloatingCelebrations />
     </div>
+  );
+}
+
+function FloatingCelebrations() {
+  const rising = [
+    { Icon: Cake, left: "3%", delay: "0s", duration: "17s", size: 30 },
+    { Icon: PartyPopper, left: "15%", delay: "6s", duration: "19s", size: 27 },
+    { Icon: Gift, left: "29%", delay: "2.5s", duration: "21s", size: 28 },
+    { Icon: Cake, left: "44%", delay: "9s", duration: "18s", size: 34 },
+    { Icon: Sparkles, left: "60%", delay: "4s", duration: "16s", size: 25 },
+    { Icon: PartyPopper, left: "74%", delay: "11s", duration: "22s", size: 29 },
+    { Icon: Cake, left: "88%", delay: "7s", duration: "20s", size: 31 },
+  ];
+
+  return (
+    <>
+      {rising.map(({ Icon, left, delay, duration, size }, index) => (
+        <span
+          key={`${left}-${delay}`}
+          className="absolute bottom-[-8%] text-[#cf7390]/30"
+          style={{
+            left,
+            animation: `riseCelebration ${duration} linear ${delay} infinite`,
+          }}
+        >
+          <Icon size={size} strokeWidth={1.1} />
+        </span>
+      ))}
+      {Array.from({ length: 10 }).map((_, index) => (
+        <span
+          key={`rising-heart-${index}`}
+          className="absolute bottom-[-8%] h-2.5 w-2.5 rotate-45 rounded-[2px] bg-[#e399ae]/35 after:absolute after:-left-1 after:top-0 after:h-2.5 after:w-2.5 after:rounded-full after:bg-[#e399ae]/35 before:absolute before:-top-1 before:left-0 before:h-2.5 before:w-2.5 before:rounded-full before:bg-[#e399ae]/35"
+          style={{
+            left: `${8 + ((index * 19) % 86)}%`,
+            animation: `riseCelebration ${15 + (index % 5)}s linear ${index * 1.7}s infinite`,
+          }}
+        />
+      ))}
+    </>
   );
 }
 
