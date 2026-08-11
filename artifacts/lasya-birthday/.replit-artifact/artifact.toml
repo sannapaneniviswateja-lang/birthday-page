@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Lasya Birthday Surprise"
+description = "A heartfelt interactive birthday gift for Lasya with a surprise reveal, floating cake celebrations, family memories, photo uploads, and a final confetti message."
+version = "1.0.0"
+id = "artifacts/lasya-birthday"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25134
+
+[services.development]
+run = "pnpm --filter @workspace/lasya-birthday run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lasya-birthday", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lasya-birthday/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25134"
+BASE_PATH = "/"
