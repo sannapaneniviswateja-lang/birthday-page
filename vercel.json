@@ -1,6 +1,6 @@
 {
-  "buildCommand": "npx pnpm --filter @workspace/lasya-birthday run build",
+  "buildCommand": "cd artifacts/lasya-birthday && npm run build",
   "outputDirectory": "artifacts/lasya-birthday/dist/public",
-  "installCommand": "npx pnpm install",
+  "installCommand": "cd artifacts/lasya-birthday && npm install",
   "framework": null
 }
