@@ -1,0 +1,6 @@
+{
+  "buildCommand": "cd ../lasya-birthday && npm run build",
+  "outputDirectory": "../lasya-birthday/dist/public",
+  "installCommand": "cd ../lasya-birthday && npm install",
+  "framework": null
+}
