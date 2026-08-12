@@ -26,16 +26,17 @@ export const birthdayData = {
   familyNote: "Mom and Dad are so proud of the woman you are. We are, too — not just on your birthday, but in all the small, unphotographed moments.",
   finalMessage: "The best part of growing up beside you is knowing there is still so much joy ahead. I love you, Lasya. Always.",
   photos: [
-    { filename: "memory-01.jpg", caption: "The beginning of every good story", note: "Add a favorite early memory" },
-    { filename: "memory-02.jpg", caption: "Your laugh, caught in the wild", note: "Add a candid laugh" },
-    { filename: "memory-03.jpg", caption: "A day worth keeping", note: "Add a shared adventure" },
-    { filename: "memory-04.jpg", caption: "The people who cheer loudest", note: "Add a family moment" },
-    { filename: "memory-05.jpg", caption: "Proof that ordinary can be magic", note: "Add a quiet favorite" },
-    { filename: "memory-06.jpg", caption: "More chapters, please", note: "Add a recent favorite" },
+    { filename: "lasya-memory-01.png", caption: "A smile beneath the mango tree", note: "Lasya, exactly as wonderful as ever" },
+    { filename: "lasya-memory-02.png", caption: "A memory worth keeping in black and white", note: "A beautiful day in the archive" },
+    { filename: "lasya-memory-03.png", caption: "Your laugh, caught in the wild", note: "The kind of moment we replay" },
+    { filename: "lasya-memory-04.png", caption: "Growing into every chapter", note: "A day worth keeping close" },
+    { filename: "lasya-memory-05.jpeg", caption: "The people who cheer loudest", note: "Family, together in one frame" },
+    { filename: "lasya-memory-06.jpeg", caption: "More chapters, please", note: "A room full of love" },
   ] as PhotoSlot[],
 };
 
 const colors = ["#e78da8", "#f3b5c7", "#d86f92", "#f5d0db", "#bf5f82", "#e9a0b6"];
+const defaultPhotoSources = birthdayData.photos.map((photo) => `/images/${photo.filename}`);
 const queryClient = new QueryClient();
 
 function CelebrationDust() {
@@ -68,7 +69,7 @@ function OpeningParticles() {
 }
 
 function PhotoCard({ photo, index, src, onPick, onOpen }: { photo: PhotoSlot; index: number; src?: string; onPick: () => void; onOpen: () => void }) {
-  return <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[#e8b7c7] bg-[#fff4f7] shadow-[0_14px_35px_rgba(158,76,104,.1)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_22px_45px_rgba(158,76,104,.2)]">
+  return <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[#e8b7c7] bg-[#fff4f7] shadow-[0_14px_35px_rgba(158,76,104,.1)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_22px_45px_rgba(158,76,104,.2)]" style={{ animation: `galleryRise .85s cubic-bezier(.2,.8,.2,1) ${index * 110}ms both` }}>
     <button type="button" onClick={onOpen} aria-label={`Open memory: ${photo.caption}`} data-testid={`button-open-memory-${index}`} className="absolute inset-0 z-10 cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#c45c80] focus:ring-inset">
       {src ? <img src={src} alt={photo.caption} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <span className="flex h-full flex-col items-center justify-center gap-3 px-5 text-center" style={{ color: colors[index] }}><span className="flex h-14 w-14 items-center justify-center rounded-full border border-current/30 bg-white/70"><ImageOff size={22} strokeWidth={1.5} /></span><span className="font-sans text-[11px] uppercase tracking-[.16em]">Photo slot {String(index + 1).padStart(2, "0")}</span><span className="font-serif text-lg leading-tight text-[#693448]">{photo.note}</span></span>}
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#4b2031]/75 to-transparent px-5 pb-4 pt-10 text-left font-sans text-sm text-white">{photo.caption}</span>
@@ -98,7 +99,7 @@ function Home() {
   const [finale, setFinale] = useState(false);
   const [music, setMusic] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const [sources, setSources] = useState<(string | undefined)[]>(() => Array(birthdayData.photos.length).fill(undefined));
+  const [sources, setSources] = useState<(string | undefined)[]>(() => [...defaultPhotoSources]);
   const fileRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const openSurprise = () => {
