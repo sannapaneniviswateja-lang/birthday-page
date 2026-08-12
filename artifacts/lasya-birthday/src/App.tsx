@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type ReactNode, type MouseEvent, type TouchEvent } from "react";
 import {
   ArrowDown, ArrowLeft, ArrowRight, Cake, Camera, Gift, Heart, ImageOff,
   Music2, Pause, PartyPopper, Play, Sparkles, Star, X,
@@ -54,6 +54,36 @@ function FloatingCelebrations() {
   return <>{items.map(([Icon, left, delay, duration, size]) => <span key={`${left}-${delay}`} className="absolute bottom-[-8%] text-[#cf7390]/30" style={{ left, animation: `riseCelebration ${duration} linear ${delay} infinite` }}><Icon size={size} strokeWidth={1.1} /></span>)}</>;
 }
 
+function FloatingBalloons() {
+  const balloonConfigs = [
+    { left: "8%", delay: "0s", duration: "16s", color: "#e78da8", scale: 1.0, alt: false },
+    { left: "22%", delay: "3s", duration: "20s", color: "#f3b5c7", scale: 0.85, alt: true },
+    { left: "36%", delay: "1.5s", duration: "18s", color: "#d86f92", scale: 1.1, alt: false },
+    { left: "50%", delay: "5s", duration: "22s", color: "#f5d0db", scale: 0.9, alt: true },
+    { left: "64%", delay: "2.5s", duration: "17s", color: "#bf5f82", scale: 1.05, alt: false },
+    { left: "78%", delay: "4s", duration: "21s", color: "#e9a0b6", scale: 0.8, alt: true },
+    { left: "92%", delay: "6s", duration: "19s", color: "#e78da8", scale: 0.95, alt: false },
+  ];
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {balloonConfigs.map((cfg, i) => (
+        <span
+          key={i}
+          className={`surprise-balloon ${cfg.alt ? "surprise-balloon-alt" : ""}`}
+          style={{
+            left: cfg.left,
+            backgroundColor: cfg.color,
+            animationDelay: cfg.delay,
+            animationDuration: cfg.duration,
+            transform: `scale(${cfg.scale})`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function CelebrationBackdrop() {
   const decorations = [[Cake, "6%", "9%", 38, "0s"], [PartyPopper, "88%", "13%", 34, "1.2s"], [Gift, "12%", "39%", 30, "2.2s"], [Cake, "91%", "47%", 30, ".8s"], [Sparkles, "5%", "73%", 32, "1.8s"], [PartyPopper, "84%", "81%", 36, "2.8s"], [Gift, "47%", "94%", 28, "1.4s"]] as const;
   return <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -62,6 +92,7 @@ function CelebrationBackdrop() {
     <div className="absolute left-[28%] top-[58%] h-72 w-72 rounded-full bg-[#fbe8ee]/60 blur-3xl" />
     {decorations.map(([Icon, left, top, size, delay], i) => <span key={`${left}-${top}`} className="absolute text-[#c96284]/25" style={{ left, top, animation: `floatUp ${6 + i % 3}s ease-in-out ${delay} infinite` }}><Icon size={size} strokeWidth={1.15} /></span>)}
     <FloatingCelebrations />
+    <FloatingBalloons />
   </div>;
 }
 
@@ -76,6 +107,7 @@ function SurprisePage({ onBack }: { onBack: () => void }) {
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {Array.from({ length: 30 }).map((_, i) => <span key={`confetti-${i}`} className="absolute top-[-8%] h-3 w-1.5 rounded-full" style={{ left: `${(i * 37) % 100}%`, backgroundColor: colors[i % colors.length], animation: `finaleConfetti ${3.5 + i % 5 / 2}s ease-in ${i * .08}s infinite`, transform: `rotate(${i * 23}deg)` }} />)}
       {Array.from({ length: 12 }).map((_, i) => <span key={`heart-${i}`} className="absolute text-2xl text-[#ffdce7]/75" style={{ left: `${(i * 43) % 96}%`, top: `${12 + (i * 29) % 76}%`, animation: `finaleHeart ${4 + i % 4 / 2}s ease-in-out ${i / 4}s infinite` }}>{i % 2 ? "✦" : "♡"}</span>)}
+      <FloatingBalloons />
     </div>
     <div className="relative z-10 max-w-3xl animate-[finaleContentReveal_1.2s_cubic-bezier(.2,.8,.2,1)_both]">
       <div className="mx-auto mb-7 flex h-16 w-16 items-center justify-center rounded-full border border-white/35 bg-[#e78da8]/35 text-[#fff0f5] shadow-[0_0_45px_rgba(239,139,170,.4)]"><Heart className="animate-[heartbeat_1.3s_ease-in-out_infinite] fill-[#f6cad6]" size={28} strokeWidth={1.2} /></div>
@@ -122,6 +154,50 @@ function Home() {
   const [sources, setSources] = useState<(string | undefined)[]>(() => [...defaultPhotoSources]);
   const fileRefs = useRef<(HTMLInputElement | null)[]>([]);
 
+  const [escapeTimer, setEscapeTimer] = useState<number | null>(null);
+  const [buttonPos, setButtonPos] = useState<{ x: number; y: number } | null>(null);
+  const [escapeSecondsLeft, setEscapeSecondsLeft] = useState<number>(0);
+
+  const moveButtonRandomly = () => {
+    const btnWidth = 240;
+    const btnHeight = 60;
+    const padding = 30;
+    const maxX = window.innerWidth - btnWidth - padding;
+    const maxY = window.innerHeight - btnHeight - padding;
+    const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+    const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+    setButtonPos({ x: randomX, y: randomY });
+  };
+
+  const handleButtonHover = (e: MouseEvent | TouchEvent) => {
+    if (opening) return;
+    if (!escapeTimer) {
+      setEscapeTimer(Date.now());
+      setEscapeSecondsLeft(30);
+      moveButtonRandomly();
+      return;
+    }
+    const elapsed = (Date.now() - escapeTimer) / 1000;
+    if (elapsed < 30) {
+      e.preventDefault();
+      moveButtonRandomly();
+    }
+  };
+
+  useEffect(() => {
+    if (!escapeTimer) return;
+    const interval = setInterval(() => {
+      const elapsed = (Date.now() - escapeTimer) / 1000;
+      const left = Math.max(0, Math.ceil(30 - elapsed));
+      setEscapeSecondsLeft(left);
+      if (left === 0) {
+        setButtonPos(null);
+        clearInterval(interval);
+      }
+    }, 100);
+    return () => clearInterval(interval);
+  }, [escapeTimer]);
+
   const openSurprise = () => {
     setOpening(true);
     window.setTimeout(() => { setOpening(false); setOpened(true); window.setTimeout(() => document.getElementById("letter")?.scrollIntoView({ behavior: "smooth" }), 120); }, 1200);
@@ -156,8 +232,39 @@ function Home() {
         <p className="mb-5 font-sans text-[11px] font-semibold uppercase tracking-[.28em] text-[#b85d7c]">A private birthday letter</p>
         <h1 className="font-serif text-[clamp(3.5rem,12vw,7rem)] leading-[.86] tracking-[-.06em] text-[#672f45]">For {birthdayData.sisterName}<span className="text-[#dc7696]">,</span></h1>
         <p className="mx-auto mt-8 max-w-sm font-sans text-base leading-7 text-[#8c5d6c]">{birthdayData.openingLine}</p>
-        <button type="button" disabled={opening} onClick={openSurprise} className="group mt-12 inline-flex items-center gap-3 rounded-full bg-[#c96284] px-7 py-4 font-sans text-sm font-semibold text-white shadow-[0_12px_25px_rgba(190,81,116,.25)] transition hover:-translate-y-1 hover:bg-[#b95173] focus:outline-none focus:ring-2 focus:ring-[#b95173] focus:ring-offset-4 disabled:cursor-wait disabled:opacity-70" data-testid="button-open-surprise">{opening ? "Opening your surprise…" : "Open your surprise"} <ArrowDown size={16} className="transition group-hover:translate-y-1" /></button>
-        <p className="mt-5 font-sans text-xs tracking-wide text-[#bb8d9d]">Take your time. There is no rush here.</p>
+        <button
+          type="button"
+          disabled={opening}
+          onClick={(e) => {
+            if (escapeTimer && (Date.now() - escapeTimer) / 1000 >= 30) {
+              openSurprise();
+            } else {
+              handleButtonHover(e);
+            }
+          }}
+          onMouseEnter={handleButtonHover}
+          onTouchStart={handleButtonHover}
+          style={buttonPos ? {
+            position: 'fixed',
+            left: `${buttonPos.x}px`,
+            top: `${buttonPos.y}px`,
+            zIndex: 100,
+            transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)',
+          } : undefined}
+          className="group mt-12 inline-flex items-center gap-3 rounded-full bg-[#c96284] px-7 py-4 font-sans text-sm font-semibold text-white shadow-[0_12px_25px_rgba(190,81,116,.25)] hover:bg-[#b95173] focus:outline-none focus:ring-2 focus:ring-[#b95173] focus:ring-offset-4 disabled:cursor-wait disabled:opacity-70"
+          data-testid="button-open-surprise"
+        >
+          {opening ? "Opening your surprise…" : "Open your surprise"} <ArrowDown size={16} className="transition group-hover:translate-y-1" />
+        </button>
+        <p className="mt-5 font-sans text-xs tracking-wide text-[#bb8d9d]">
+          {escapeSecondsLeft > 0 ? (
+            <span className="text-[#c96284] font-semibold animate-pulse">
+              ✨ Catch me if you can! The surprise is locked for another {escapeSecondsLeft}s... ✨
+            </span>
+          ) : (
+            "Take your time. There is no rush here."
+          )}
+        </p>
       </div>
       {opening && <OpeningParticles />}
     </section> : <div className="animate-[reveal_1.1s_ease-out]">
