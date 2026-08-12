@@ -1,0 +1,6 @@
+{
+  "buildCommand": "cd artifacts/lasya-birthday && npx vite build --config vite.config.ts",
+  "outputDirectory": "artifacts/lasya-birthday/dist/public",
+  "installCommand": "npx pnpm install",
+  "framework": null
+}
